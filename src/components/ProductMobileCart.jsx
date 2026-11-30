@@ -1,6 +1,7 @@
 import { categoryNames } from "../data/sample";
 import EditProduct from "./EditProduct";
 import DeleteProduct from "./DeleteProduct";
+import { Tag } from "antd";
 const ProductMobileCard = ({ product, onEdit, onDelete }) => (
   <article className="product-card">
     <div className="product-row">
@@ -33,7 +34,7 @@ const ProductMobileCard = ({ product, onEdit, onDelete }) => (
     <div className="product-row">
       <strong>Trạng thái</strong>
       <span className={`status ${product.status}`}>
-        {product.status === "active" ? "Đang bán" : "Ngừng bán"}
+        {product.status === "active" ? <Tag style={{backgroundColor:"green" , color:"white"}}>Đang bán</Tag>:<Tag style={{backgroundColor:"red" , color:"white"}}>Ngừng bán</Tag>}
       </span>
     </div>
 

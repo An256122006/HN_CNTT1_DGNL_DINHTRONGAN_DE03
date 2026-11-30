@@ -1,9 +1,9 @@
 // Cấu hình Vite (không sửa). Mọi request bắt đầu bằng /api được chuyển tới API mock ở cổng 3001.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-
+import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(),tailwindcss()],
   server: {
     port: 5173,
     proxy: {

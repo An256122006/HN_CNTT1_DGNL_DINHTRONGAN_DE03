@@ -1,6 +1,6 @@
 import { useState, useCallback,useEffect } from "react";
 import api from "../api/axiosClient";
-import { Table ,Pagination} from "antd";
+import { Table ,Pagination, Input} from "antd";
 import { useSearchParams } from "react-router-dom";
 import EditProduct from "./EditProduct";
 import AddProduct from "./AddProduct";
@@ -103,7 +103,7 @@ const handleDeleteProduct = async (productId) => {
       key: "price",
       render: (text) => <span>{text.toLocaleString("vi-VN")} đ</span>,
     },
-    { title: "ton kho", dataIndex: "stock", key: "stock" },
+    { title: "Tồn kho", dataIndex: "stock", key: "stock" },
     {
       title: "Trạng thái",
       dataIndex: "status",
@@ -138,6 +138,35 @@ const handleDeleteProduct = async (productId) => {
         <AddProduct handleAddProduct={handleAddProduct}></AddProduct>
       </div>
       <main>
+        <div style={{color:"red"}}>{error}</div>
+        <div style={{
+              display:"flex",
+              alignItems:"center",
+              justifyContent:"end",
+              marginBottom:"5px"
+            }}>
+        <Input
+            placeholder="Tìm theo tên hoặc SKU"
+            allowClear
+            style={{
+              width:"40%",}}
+            value={keyword}
+            onChange={(e) => {
+              const value = e.target.value;
+              setKeyword(value);
+              setPage(1);
+
+              const nextParams = new URLSearchParams(searchParams);
+              if (value.trim()) {
+                nextParams.set("q", value.trim());
+              } else {
+                nextParams.delete("q");
+              }
+              nextParams.delete("page");
+              setSearchParams(nextParams);
+            }}
+          />
+          </div>
         <div className="desktop-table">
             <Table
           columns={columns}
