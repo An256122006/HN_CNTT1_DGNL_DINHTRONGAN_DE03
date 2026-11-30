@@ -55,10 +55,10 @@ Chạy API ở chế độ chậm bằng npm run api:cham. Trên trang danh sác
 ```
 
 Kết quả hiển thị:
-Danh sách ban đầu hiện kết quả tìm “chuột”, nhưng sau đó lại đổi sang kết quả tìm “ban”, dù ô tìm kiếm vẫn đang ghi “chuột”.
+
 
 ```
-
+Danh sách ban đầu hiện kết quả tìm “chuột”, nhưng sau đó lại đổi sang kết quả tìm “ban”, dù ô tìm kiếm vẫn đang ghi “chuột”.
 
 ```
 
