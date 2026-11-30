@@ -1,0 +1,59 @@
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+}
+  .desktop-table {
+    display: block;
+  }
+
+  .mobile-products {
+    display: none;
+  }
+@media (max-width: 768px) {
+  .desktop-table {
+    display: none;
+  }
+
+  .mobile-products {
+    display: grid;
+    gap: 16px;
+    padding: 0 16px 24px;
+  }
+
+  .product-card {
+    display: grid;
+    gap: 12px;
+    padding: 20px 16px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 8%);
+  }
+
+  .product-row {
+    display: grid;
+    grid-template-columns: minmax(82px, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .product-row > strong {
+    color: #6b7280;
+  }
+
+  .product-row > span:not(.product-actions) {
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .product-name {
+    font-weight: 700;
+  }
+
+  .product-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
